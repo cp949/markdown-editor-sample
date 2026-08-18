@@ -1,0 +1,435 @@
+@import 'tailwindcss';
+
+:root {
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:
+    'SF Mono', SFMono-Regular, ui-monospace, 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+  --radius: 0.625rem;
+  --background: #fff;
+  --foreground: #0a0a0a;
+  --card: #fff;
+  --card-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  /* highlight.js 구문 강조 색상 (light) */
+  --hljs-comment: #6a737d;
+  --hljs-keyword: #d73a49;
+  --hljs-string: #032f62;
+  --hljs-number: #005cc5;
+  --hljs-title: #6f42c1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+    --card: #171717;
+    --card-foreground: #fafafa;
+    --primary: #e5e5e5;
+    --primary-foreground: #171717;
+    --secondary: #262626;
+    --secondary-foreground: #fafafa;
+    --muted: #262626;
+    --muted-foreground: #a1a1a1;
+    --accent: #404040;
+    --accent-foreground: #fafafa;
+    --border: rgb(255 255 255 / 0.07);
+    --input: rgb(255 255 255 / 0.15);
+    --ring: #737373;
+    /* highlight.js 구문 강조 색상 (dark) */
+    --hljs-comment: #8b949e;
+    --hljs-keyword: #ff7b72;
+    --hljs-string: #a5d6ff;
+    --hljs-number: #79c0ff;
+    --hljs-title: #d2a8ff;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.app {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+  background: var(--secondary);
+  border-radius: var(--radius);
+}
+
+.mode-toggle-button {
+  padding: 0.375rem 0.875rem;
+  border: none;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.mode-toggle-button.is-active {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+.rich-editor {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.375rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar-separator {
+  width: 1px;
+  height: 1.25rem;
+  margin: 0 0.25rem;
+  background: var(--border);
+}
+
+.toolbar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.toolbar-button:hover {
+  background: var(--accent);
+}
+
+.rich-markdown-editor {
+  padding: 1rem 1.25rem;
+  min-height: 16rem;
+  outline: none;
+  line-height: 1.6;
+}
+
+.rich-markdown-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.rich-markdown-editor h1,
+.markdown-preview h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.rich-markdown-editor h2,
+.markdown-preview h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 1.1rem 0 0.5rem;
+}
+
+.rich-markdown-editor h3,
+.markdown-preview h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+
+.rich-markdown-editor blockquote,
+.markdown-preview blockquote {
+  border-left: 3px solid var(--border);
+  margin: 0.5rem 0;
+  padding: 0 0 0 1rem;
+  color: var(--muted-foreground);
+}
+
+.rich-markdown-editor code,
+.markdown-preview code {
+  font-family: var(--font-mono);
+  background: var(--secondary);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.875em;
+}
+
+.rich-markdown-editor table,
+.markdown-preview table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.75rem 0;
+}
+
+.rich-markdown-editor th,
+.rich-markdown-editor td,
+.markdown-preview th,
+.markdown-preview td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+/* Tailwind preflight가 지운 기본 마크다운 타이포그래피 복원 */
+.rich-markdown-editor ul,
+.rich-markdown-editor ol,
+.markdown-preview ul,
+.markdown-preview ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.rich-markdown-editor ul,
+.markdown-preview ul {
+  list-style: disc;
+}
+
+.rich-markdown-editor ol,
+.markdown-preview ol {
+  list-style: decimal;
+}
+
+.rich-markdown-editor li,
+.markdown-preview li {
+  margin: 0.25rem 0;
+}
+
+.rich-markdown-editor a,
+.markdown-preview a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.rich-markdown-editor p,
+.markdown-preview p {
+  margin: 0.75rem 0;
+}
+
+.rich-markdown-editor h4,
+.markdown-preview h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0.9rem 0 0.5rem;
+}
+
+.rich-markdown-editor h5,
+.markdown-preview h5 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0.8rem 0 0.5rem;
+}
+
+.rich-markdown-editor h6,
+.markdown-preview h6 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.rich-markdown-editor hr,
+.markdown-preview hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1rem 0;
+}
+
+/*
+ * 태스크 리스트 마크업은 리치 에디터(@tiptap/extension-task-list,
+ * extension-task-item)와 프리뷰(remark-gfm)가 서로 다르게 렌더한다 — 실제
+ * DOM을 렌더해서 확인한 결과:
+ *   - 리치 모드: <ul data-type="taskList"><li data-checked="true|false">
+ *       <label><input type="checkbox"><span></span></label><div>...</div>
+ *     </li></ul>  (li에는 data-type이 붙지 않는다 — addNodeView 경로에는
+ *     renderHTML의 data-type 병합이 적용되지 않는다)
+ *   - 프리뷰: <ul class="contains-task-list"><li class="task-list-item">
+ *       <input type="checkbox" disabled> 텍스트</li></ul>
+ */
+.rich-markdown-editor ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rich-markdown-editor li[data-checked] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.25rem 0;
+}
+
+.rich-markdown-editor li[data-checked] > label {
+  display: flex;
+  align-items: center;
+  margin-top: 0.2rem;
+  user-select: none;
+}
+
+.rich-markdown-editor li[data-checked] input[type='checkbox'] {
+  accent-color: var(--primary);
+}
+
+.rich-markdown-editor li[data-checked] > div > p {
+  margin: 0;
+}
+
+.markdown-preview ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.markdown-preview li.task-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.25rem 0;
+}
+
+.markdown-preview li.task-list-item input[type='checkbox'] {
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+/* rehype-highlight / lowlight가 공유하는 highlight.js hljs-* 클래스 색상 테마 */
+.rich-markdown-editor .hljs,
+.markdown-preview .hljs {
+  color: var(--foreground);
+}
+
+.rich-markdown-editor .hljs-comment,
+.rich-markdown-editor .hljs-quote,
+.markdown-preview .hljs-comment,
+.markdown-preview .hljs-quote {
+  color: var(--hljs-comment);
+  font-style: italic;
+}
+
+.rich-markdown-editor .hljs-keyword,
+.rich-markdown-editor .hljs-selector-tag,
+.markdown-preview .hljs-keyword,
+.markdown-preview .hljs-selector-tag {
+  color: var(--hljs-keyword);
+}
+
+.rich-markdown-editor .hljs-string,
+.rich-markdown-editor .hljs-attr,
+.markdown-preview .hljs-string,
+.markdown-preview .hljs-attr {
+  color: var(--hljs-string);
+}
+
+.rich-markdown-editor .hljs-number,
+.markdown-preview .hljs-number {
+  color: var(--hljs-number);
+}
+
+.rich-markdown-editor .hljs-title,
+.rich-markdown-editor .hljs-name,
+.rich-markdown-editor .hljs-type,
+.markdown-preview .hljs-title,
+.markdown-preview .hljs-name,
+.markdown-preview .hljs-type {
+  color: var(--hljs-title);
+}
+
+.orca-details {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.25rem);
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.orca-details > summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.code-block-wrapper {
+  position: relative;
+  margin: 0.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--secondary);
+  overflow: hidden;
+}
+
+.code-block-wrapper pre {
+  margin: 0;
+  padding: 1.75rem 0.9rem 0.75rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.code-block-lang {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.6rem;
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: none;
+}
+
+.code-block-copy-btn {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.code-block-copy-btn:hover {
+  background: var(--accent);
+}
+
+.markdown-preview {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  line-height: 1.6;
+}
+
+.markdown-preview img {
+  max-width: 100%;
+  border-radius: calc(var(--radius) - 0.25rem);
+}
